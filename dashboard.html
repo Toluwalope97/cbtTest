@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <div class="exam-header">
+            <h1 class="school">SQI College of ICT</h1>
+            <p class="info">Department: JavaScript</p>
+            <p class="info">Level: 2</p>
+            <div class="top-bar">
+                <span>Candidate: <span id="candidateName"></span></span>
+                <span id="examTimer">Time Left: 15:00</span>
+            </div>
+        </div>
+
+        <h2 id="timer"></h2>
+        <h3 id="question"></h3>
+        <div id="options"></div>
+
+        <button onclick="previousQuestion()">Prev</button>
+        <button onclick="nextQuestion()">Next</button>
+        <button onclick="showPreview()">Submit</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <div id="preview" style="display:none;"></div>
+    <div id="result" style="display:none;"></div>
+
+</body>
+
+</html>
+<script>
+    let studentId = localStorage.getItem('studentId') || [];
+    window.onload = () => {
+        if (!studentId) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        document.getElementById('candidateName').innerText = studentId;
+    };
+
+    let questions = [
+        {
+            question: "What is 2 + 2?",
+            options: ["2", "3", "4", "5"],
+            answer: "4"
+        },
+        {
+            question: "Capital of Nigeria?",
+            options: ["Lagos", "Abuja", "Ibadan", "Kano"],
+            answer: "Abuja"
+        },
+        {
+            question: "HTML stands for?",
+            options: ["Hyper Text Markup Language", "High Text Machine Language", "Hyper Tool Multi Language", "None"],
+            answer: "Hyper Text Markup Language"
+        },
+        {
+            question: "Which is a JS framework?",
+            options: ["Laravel", "React", "Django", "Flask"],
+            answer: "React"
+        },
+        {
+            question: "5 * 5 = ?",
+            options: ["10", "15", "25", "20"],
+            answer: "25"
+        },
+        {
+            question: "CSS is used for?",
+            options: ["Styling", "Database", "Server", "Logic"],
+            answer: "Styling"
+        },
+        // {
+        //     question: "Which is not a language?",
+        //     options: ["Python", "HTML", "Car", "Java"],
+        //     answer: "Car"
+        // },
+        // {
+        //     question: "1 byte = ? bits",
+        //     options: ["4", "8", "16", "32"],
+        //     answer: "8"
+        // },
+        // {
+        //     question: "JS is used for?",
+        //     options: ["Styling", "Structure", "Interactivity", "Database"],
+        //     answer: "Interactivity"
+        // },
+        // {
+        //     question: "3 + 7 = ?",
+        //     options: ["10", "9", "8", "7"],
+        //     answer: "10"
+        // },
+        // {
+        //     question: "Which is backend?",
+        //     options: ["HTML", "CSS", "Node.js", "Figma"],
+        //     answer: "Node.js"
+        // },
+        // {
+        //     question: "Which is a database?",
+        //     options: ["MySQL", "React", "CSS", "HTML"],
+        //     answer: "MySQL"
+        // },
+        // {
+        //     question: "10 / 2 = ?",
+        //     options: ["2", "5", "10", "20"],
+        //     answer: "5"
+        // },
+        // {
+        //     question: "Which is frontend?",
+        //     options: ["Node", "Express", "React", "MongoDB"],
+        //     answer: "React"
+        // },
+        // {
+        //     question: "6 + 6 = ?",
+        //     options: ["10", "11", "12", "13"],
+        //     answer: "12"
+        // }
+    ];
+
+
+    let currentIndex = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let timeLeft = 30;
+    let timer;
+    let examTime = 15 * 60;
+    let examTimer;
+
+    function loadQuestion() {
+        let question = document.getElementById('question')
+        let questionOptions = document.getElementById('options')
+
+        clearInterval(timer);
+        timeLeft = 30;
+
+        let questionNumber = questions[currentIndex];
+        question.innerText = `${currentIndex + 1}. ${questionNumber.question}`;
+        let optionsHTML = "";
+        let options = [...questionNumber.options];
+        options.sort(() => Math.random() - 0.5);
+
+        options.forEach(option => {
+            let checked = userAnswers[currentIndex] === option ? "checked" : "";
+            optionsHTML += `
+            <div>
+                <input type="radio" name="option" value="${option}" ${checked}
+                 onclick="selectAnswer('${option}')"> ${option}
+            </div>
+        `;
+        });
+
+        questionOptions.innerHTML = optionsHTML;
+
+        startTimer();
+    }
+
+    function startExamTimer() {
+        let display = document.getElementById('examTimer');
+
+        examTimer = setInterval(() => {
+
+            let minutes = Math.floor(examTime / 60);
+            let seconds = examTime % 60;
+
+            display.innerText = `Time Left: ${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+            examTime--;
+
+            if (examTime < 0) {
+                clearInterval(examTimer);
+                submitExam();
+                return
+            }
+            if (examTime < 60) {
+                display.style.background = "red";
+                return
+            }
+
+        }, 1000);
+    }
+
+    function shuffleQuestions() {
+        for (let i = questions.length - 1; i > 0; i--) {
+            let j = Math.floor(Math.random() * (i + 1));
+
+            let temp = questions[i];
+            questions[i] = questions[j];
+            questions[j] = temp;
+        }
+    }
+
+
+    function selectAnswer(option) {
+        userAnswers[currentIndex] = option;
+    }
+
+    function startTimer() {
+        let timerDisplay = document.getElementById('timer')
+        timer = setInterval(() => {
+            timerDisplay.innerText = `Time: ${timeLeft}s`;
+
+            timeLeft--;
+
+            if (timeLeft < 0) {
+                nextQuestion();
+            }
+        }, 1000);
+    }
+
+    function previousQuestion() {
+        clearInterval(timer);
+
+        if (currentIndex > 0) {
+            currentIndex--;
+            loadQuestion();
+        }
+    }
+
+    function nextQuestion() {
+        clearInterval(timer);
+
+        if (currentIndex < questions.length - 1) {
+            currentIndex++;
+            loadQuestion();
+        } else {
+            showPreview();
+        }
+    }
+
+    function showPreview() {
+        let app = document.getElementById('app')
+        let preview = document.getElementById("preview");
+
+        clearInterval(timer);
+
+        app.style.display = "none";
+        preview.style.display = "block";
+
+        let html = `
+            <h2>Exam Summary</h2>
+            <p><b>Student ID:</b> ${studentId}</p>
+            <p>Select any question to review</p>
+            `;
+        html += `<div class="preview-grid">`;
+
+        questions.forEach((q, i) => {
+            let answered = userAnswers[i] !== null;
+
+            html += `
+        <div 
+            class="box ${answered ? 'answered' : 'not-answered'}"
+            onclick="goToQuestion(${i})"
+        >
+            ${i + 1}
+        </div>
+        `;
+        });
+
+        html += `</div>`;
+
+        html += `<button onclick="submitExam()">Confirm Submit</button>`;
+
+        preview.innerHTML = html;
+    }
+
+    function submitExam() {
+        let preview = document.getElementById('preview')
+        let result = document.getElementById("result");
+
+        let score = 0;
+        let reviewHTML = "";
+        let message = "";
+
+        clearInterval(timer);
+        clearInterval(examTimer);
+
+        questions.forEach((q, i) => {
+            let userAnswer = userAnswers[i];
+
+            if (userAnswer === q.answer) {
+                score++;
+            }
+
+            reviewHTML += `
+        <div class="review-card">
+            <p class="question"><b>Q${i + 1}:</b> ${q.question}</p>
+            <p class="your-answer">
+                Your Answer:
+                <span class="${userAnswer === q.answer ? 'correct' : 'wrong'}">
+                    ${userAnswer || "Not Answered"}
+                </span>
+            </p>
+            <p class="correct-answer">Correct Answer: ${q.answer}</p>
+        </div>
+        `;
+        });
+
+        let percentage = (score / questions.length) * 100;
+
+        if (percentage >= 80) {
+            message = "Excellent 🎉";
+        } else if (percentage >= 50) {
+            message = "Good 👍";
+        } else {
+            message = "Try Again 😢";
+        }
+
+        preview.style.display = "none";
+        result.style.display = "block";
+
+        result.innerHTML = `
+    <div class="result-card">
+        <h2>Exam Result</h2>
+        <p class="student">Student ID: ${studentId}</p>
+
+        <div class="score-box">
+            <h1>${score}/${questions.length}</h1>
+            <p>${percentage.toFixed(0)}%</p>
+        </div>
+
+        <h3 class="message">${message}</h3>
+
+        <div class="result-actions">
+            <button onclick="printResult()">Print</button>
+        </div>
+
+        <div id="reviewSection">
+            <h3>Answer Review</h3>
+            ${reviewHTML}
+        </div>
+    </div>
+    `;
+    }
+    function goToQuestion(index) {
+        let app = document.getElementById('app');
+        let preview = document.getElementById('preview');
+
+        preview.style.display = "none";
+        app.style.display = "block";
+
+        currentIndex = index;
+        loadQuestion();
+    }
+
+    function printResult() {
+        let content = document.getElementById('result').innerHTML;
+
+        let printWindow = window.open('', '', 'width=800,height=600');
+
+        printWindow.document.write(`
+        <html>
+        <head>
+            <title>Transcript</title>
+            <style>
+                body { font-family: Arial; padding:20px; }
+                h2 { color:#1e3c72; }
+                .review-card { margin-bottom:15px; }
+            </style>
+        </head>
+        <body>
+            <h1>SQI CBT Transcript</h1>
+            ${content}
+        </body>
+        </html>
+    `);
+
+        printWindow.document.close();
+        printWindow.print();
+    }
+    function logout() {
+        let canLogout = confirm('Are you sure?')
+        if (canLogout) {
+            localStorage.clear();
+            window.location.href = "login.html";
+            return
+        }
+    }
+
+    shuffleQuestions();
+    loadQuestion();
+    startExamTimer();
+
+</script>

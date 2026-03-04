@@ -1,0 +1,286 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.exam-header {
+    text-align: center;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.school {
+    font-size: 22px;
+    font-weight: bold;
+    color: #1e3c72;
+    margin-bottom: 5px;
+}
+
+.info {
+    font-size: 14px;
+    color: #555;
+}
+
+#examTimer {
+    background: #2f3542;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.student-info {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    font-size: 14px;
+    color: #555;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-top: 10px;
+    color: #333;
+}
+
+.preview-grid {
+    margin-top: 20px;
+}
+
+#app, #preview, #result {
+    background: white;
+    width: 400px;
+    max-width: 90%;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+#question {
+    margin: 20px 0;
+    font-size: 18px;
+    color: #333;
+    line-height: 1.4;
+}
+
+#options div {
+    background: #f1f1f1;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-align: left;
+}
+
+#options div:hover {
+    background: #dbeafe;
+}
+
+#options input {
+    margin-right: 10px;
+}
+
+#timer {
+    background: #ff4757;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 14px;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+button {
+    margin: 10px 5px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:nth-of-type(2) {
+    background: #2ed573;
+    color: white;
+}
+
+button:nth-of-type(1) {
+    background: #ffa502;
+    color: white;
+}
+
+button:nth-of-type(3) {
+    background: #3742fa;
+    color: white;
+}
+
+button:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+.preview-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.box {
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+    transition: 0.3s;
+}
+
+.box:hover {
+    transform: scale(1.1);
+}
+
+.answered {
+    background: #2ed573;
+}
+
+.not-answered {
+    background: #ff4757;
+}
+
+#result h2 {
+    font-size: 24px;
+    color: #2f3542;
+    margin-bottom: 20px;
+}
+
+#result {
+    text-align: center;
+}
+
+#result::before {
+    content: "🎉";
+    font-size: 40px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+
+/* LOGIN PAGE */
+.login-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+}
+
+.login-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 350px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.login-card h2 {
+    margin-bottom: 10px;
+    color: #1e3c72;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: gray;
+    margin-bottom: 20px;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.login-card button {
+    width: 100%;
+    background: #3742fa;
+    color: white;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+.result-card {
+    text-align: center;
+}
+
+.score-box {
+    background: #f1f2f6;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.score-box h1 {
+    font-size: 40px;
+    color: #2f3542;
+}
+
+.message {
+    margin: 10px 0;
+}
+
+.result-actions button {
+    background: #3742fa;
+    color: white;
+}
+
+.review-card {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 10px 0;
+    text-align: left;
+}
+
+.question {
+    margin-bottom: 5px;
+}
+
+.correct {
+    color: green;
+    font-weight: bold;
+}
+
+.wrong {
+    color: red;
+    font-weight: bold;
+}
+
+.correct-answer {
+    color: #2ed573;
+}
